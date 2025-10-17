@@ -1,0 +1,30 @@
+{
+  "rules": {
+    "users": {
+      "$uid": {
+        ".read": "$uid === auth.uid",
+        ".write": "$uid === auth.uid"
+      }
+    },
+    "conversations": {
+      "$conv": {
+        ".read": "data.child('participants').child(auth.uid).exists() || newData.child('participants').child(auth.uid).exists()",
+        ".write": "data.child('participants').child(auth.uid).exists() || newData.child('participants').child(auth.uid).exists()"
+      }
+    },
+    "messages": {
+      "$conv": {
+        ".read": "root.child('conversations').child($conv).child('participants').child(auth.uid).exists()",
+        ".write": "root.child('conversations').child($conv).child('participants').child(auth.uid).exists()"
+      }
+    },
+    "typingStatus": {
+      "$conv": {
+        "$uid": {
+          ".read": "auth != null && $uid === auth.uid",
+          ".write": "$uid === auth.uid"
+        }
+      }
+    }
+  }
+}
